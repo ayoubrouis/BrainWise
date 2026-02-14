@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100 justify-content-center align-items-center">
+    <div class="col-md-6 col-lg-5 animate-fade-in">
+        <div class="card shadow-lg border-0 rounded-lg text-center">
+            <div class="card-header bg-gradient-success-to-info text-white py-5 rounded-top">
+                <i class="fas fa-trophy fa-4x mb-3 text-warning"></i>
+                <h1 class="display-4 fw-bold mb-0 text-white">{{ attempt.score|round(1) }}%</h1>
+                <p class="lead text-white-50 mt-2 mb-0">Quiz Score</p>
+            </div>
+
+            <div class="card-body p-5">
+                <h3 class="mb-4">
+                    {% if attempt.score >= 80 %}
+                    <span class="text-success fw-bold">Excellent Work!</span>
+                    {% elif attempt.score >= 60 %}
+                    <span class="text-warning fw-bold">Good Job!</span>
+                    {% else %}
+                    <span class="text-danger fw-bold">Keep Studying!</span>
+                    {% endif %}
+                </h3>
+
+                <p class="text-muted mb-5">You have completed the quiz for this course. Based on your performance, we
+                    have updated your personalized learning path.</p>
+
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('student_dashboard') }}"
+                        class="btn btn-outline-dark btn-lg fw-bold">Dashboard</a>
+                    <a href="{{ url_for('learning_path') }}" class="btn btn-primary btn-lg fw-bold shadow-sm">View
+                        Recommendations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100 align-items-center justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-dark text-white text-center py-4">
+                <h3 class="font-weight-light my-2">Create Account</h3>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" name="username" id="username" placeholder="Username"
+                            required>
+                        <label for="username" class="text-dark">Username</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" name="password" id="password" placeholder="Password"
+                            required>
+                        <label for="password" class="text-dark">Password</label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-dark small fw-bold text-uppercase">Role</label>
+                        <div class="d-flex text-dark">
+                            <div class="form-check me-3">
+                                <input class="form-check-input" type="radio" name="role" id="student" value="student"
+                                    checked>
+                                <label class="form-check-label" for="student">Student</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="role" id="teacher" value="teacher">
+                                <label class="form-check-label" for="teacher">Teacher</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4 mb-0">
+                        <button class="btn btn-primary btn-block fw-bold" type="submit">Create Account</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center py-3">
+                <div class="small"><a href="{{ url_for('login') }}">Have an account? Go to login</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

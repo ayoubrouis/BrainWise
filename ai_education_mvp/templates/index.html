@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100 justify-content-center align-items-center text-center">
+    <div class="col-lg-8 animate-fade-in">
+        <h1 class="display-3 fw-bold mb-4">Master Any Topic with <span class="text-primary">AI</span></h1>
+        <p class="lead text-muted mb-5">
+            BrainWise creates personalized quizzes, tracks your progress, and guides your learning journey using
+            advanced
+            AI.
+            Upload your course material and start learning smarter.
+        </p>
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+            <a href="{{ url_for('signup') }}"
+                class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg">Get Started Free</a>
+            <a href="{{ url_for('login') }}"
+                class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-bold">Login</a>
+        </div>
+
+        <div class="row mt-5 pt-5 g-4 py-5 row-cols-1 row-cols-lg-3">
+            <div class="col d-flex align-items-start text-start">
+                <div class="icon-square bg-light text-dark flex-shrink-0 me-3 rounded p-3">
+                    <i class="fas fa-file-pdf fa-2x"></i>
+                </div>
+                <div>
+                    <h2 class="h5">PDF to Quiz</h2>
+                    <p class="text-muted">Upload any PDF course material and instantly generate interactive quizzes.</p>
+                </div>
+            </div>
+            <div class="col d-flex align-items-start text-start">
+                <div class="icon-square bg-light text-dark flex-shrink-0 me-3 rounded p-3">
+                    <i class="fas fa-chart-line fa-2x"></i>
+                </div>
+                <div>
+                    <h2 class="h5">Smart Tracking</h2>
+                    <p class="text-muted">Monitor your performance and identify weak spots with detailed analytics.</p>
+                </div>
+            </div>
+            <div class="col d-flex align-items-start text-start">
+                <div class="icon-square bg-light text-dark flex-shrink-0 me-3 rounded p-3">
+                    <i class="fas fa-robot fa-2x"></i>
+                </div>
+                <div>
+                    <h2 class="h5">AI Tutor</h2>
+                    <p class="text-muted">Chat with our AI to clarify doubts and get personalized explanations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100 justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card shadow-lg border-0 rounded-lg mt-5 bg-gradient-dark">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <i class="fas fa-file-upload fa-3x mb-2 text-white-50"></i>
+                <h3 class="font-weight-light my-2">Upload Course Material</h3>
+                <p class="mb-0 text-white-50">Convert PDF to AI-powered Quizzes</p>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="title" class="form-label text-capitalize fw-bold text-white">Course Title</label>
+                        <input type="text" class="form-control form-control-lg bg-dark text-white border-secondary"
+                            id="title" name="title" required placeholder="e.g. Introduction to Python">
+                    </div>
+                    <div class="mb-4">
+                        <label for="pdf" class="form-label text-capitalize fw-bold text-white">Select PDF
+                            Document</label>
+                        <input class="form-control form-control-lg bg-dark text-white border-secondary" type="file"
+                            id="pdf" name="pdf" accept=".pdf" required>
+                        <div class="form-text text-muted">Max file size: 10MB</div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg fw-bold shadow-sm hover-elevate">
+                            <i class="fas fa-upload me-2"></i>Upload & Process
+                        </button>
+                        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-outline-light">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

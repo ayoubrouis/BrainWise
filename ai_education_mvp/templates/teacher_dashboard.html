@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+            <h1 class="h2 text-white"><i class="fas fa-chalkboard-teacher me-2"></i>Teacher Dashboard</h1>
+            <a href="{{ url_for('upload_pdf') }}" class="btn btn-primary fw-bold shadow-sm">
+                <i class="fas fa-cloud-upload-alt me-2"></i>Upload Course
+            </a>
+        </div>
+
+        <div class="card bg-dark border-0 shadow-lg">
+            <div class="card-header bg-gradient-primary-to-secondary p-4 rounded-top">
+                <h5 class="m-0 text-white font-weight-bold">Your Courses</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-dark mb-0 align-middle">
+                        <thead class="bg-light text-dark">
+                            <tr>
+                                <th scope="col" class="ps-4">Title</th>
+                                <th scope="col">PDF</th>
+                                <th scope="col">Quizzes</th>
+                                <th scope="col" class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for course in courses %}
+                            <tr>
+                                <td class="ps-4 fw-bold">{{ course.title }}</td>
+                                <td><span class="badge bg-info text-dark">{{ course.pdf_path.split('\\')[-1] }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary rounded-pill">{{ course.quizzes|length }}
+                                        Generated</span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{{ url_for('generate_quiz', course_id=course.id) }}"
+                                        class="btn btn-sm btn-outline-light me-2">
+                                        <i class="fas fa-bolt me-1 text-warning"></i>Generate Quiz
+                                    </a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="fas fa-folder-open fa-3x mb-3"></i>
+                                    <p>No courses uploaded yet.</p>
+                                    <a href="{{ url_for('upload_pdf') }}" class="btn btn-primary btn-sm mt-2">Upload
+                                        First PDF</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

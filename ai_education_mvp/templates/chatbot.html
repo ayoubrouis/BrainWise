@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100 justify-content-center">
+    <div class="col-lg-8 animate-fade-in">
+        <h1 class="h2 text-white mb-4"><i class="fas fa-robot me-2"></i>AI Learning Assistant</h1>
+
+        <div class="card bg-dark border-0 shadow-lg h-75 d-flex flex-column">
+            <div class="card-header bg-gradient-primary-to-secondary p-4 rounded-top">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-white text-dark d-flex align-items-center justify-content-center me-3"
+                            style="width: 40px; height: 40px;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h5 class="m-0 text-white font-weight-bold">BrainWise Tutor</h5>
+                    </div>
+                    {% if question %}
+                    <a href="{{ url_for('chatbot') }}" class="btn btn-sm btn-outline-light rounded-pill"><i
+                            class="fas fa-redo me-1"></i>New Question</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card-body p-4 overflow-auto flex-grow-1" id="chat-container"
+                style="min-height: 400px; max-height: 60vh;">
+                {% if not question %}
+                <div class="system-message text-center text-muted my-5">
+                    <i class="fas fa-lightbulb fa-3x mb-3 text-warning"></i>
+                    <p class="mb-0">Ask anything related to your courses! I have read all the PDFs.</p>
+                </div>
+                {% else %}
+                <!-- User Message -->
+                <div class="d-flex justify-content-end mb-4 animate-fade-in">
+                    <div class="bg-primary text-white p-3 rounded-start rounded-top shadow-sm"
+                        style="max-width: 80%; border-radius: 12px 12px 0 12px;">
+                        <p class="mb-0">{{ question }}</p>
+                    </div>
+                    <div class="ms-3 mt-auto">
+                        <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center"
+                            style="width: 35px; height: 35px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Response -->
+                {% if answer %}
+                <div class="d-flex justify-content-start mb-4 animate-fade-in delay-200">
+                    <div class="me-3 mt-auto">
+                        <div class="rounded-circle bg-white text-dark d-flex align-items-center justify-content-center"
+                            style="width: 35px; height: 35px;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                    <div class="bg-light text-dark p-3 rounded-end rounded-top shadow-sm"
+                        style="max-width: 80%; border-radius: 12px 12px 12px 0;">
+                        <p class="mb-0">{{ answer }}</p>
+                    </div>
+                </div>
+                {% else %}
+                <!-- Loading State (simulated if needed via JS or just backend delay) -->
+                {% endif %}
+                {% endif %}
+            </div>
+
+            <div class="card-footer bg-transparent border-top border-secondary p-4">
+                <form method="POST" class="d-flex align-items-center gap-2">
+                    <input type="text"
+                        class="form-control form-control-lg bg-dark text-white border-secondary rounded-pill"
+                        name="message" placeholder="Type your question..." required autofocus autocomplete="off">
+                    <button type="submit"
+                        class="btn btn-primary rounded-circle p-3 d-flex align-items-center justify-content-center shadow-lg hover-elevate"
+                        style="width: 50px; height: 50px;">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

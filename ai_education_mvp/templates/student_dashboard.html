@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row min-vh-100">
+    <div class="col-lg-12">
+        <h1 class="h2 text-white mb-4"><i class="fas fa-user-graduate me-2"></i>Student Dashboard</h1>
+
+        <!-- Stats Overview -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 shadow-sm h-100">
+                    <div class="card-body d-flex align-items-center">
+                        <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-chart-line fa-2x text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-1">Average Score</h6>
+                            <h3 class="mb-0 text-white fw-bold">{{ stats.avg }}%</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 shadow-sm h-100">
+                    <div class="card-body d-flex align-items-center">
+                        <div class="flex-shrink-0 bg-success bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-check-circle fa-2x text-success"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-1">Quizzes Completed</h6>
+                            <h3 class="mb-0 text-white fw-bold">{{ stats.total }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 shadow-sm h-100">
+                    <div class="card-body d-flex align-items-center">
+                        <div class="flex-shrink-0 bg-warning bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-trophy fa-2x text-warning"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="text-muted mb-1">Highest Score</h6>
+                            <h3 class="mb-0 text-white fw-bold">{{ stats.max }}%</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Recent Activity & Chart -->
+            <div class="col-lg-6">
+                <div class="card bg-dark border-0 shadow-lg h-100">
+                    <div class="card-header bg-gradient-success-to-info p-4 rounded-top">
+                        <h5 class="m-0 text-white font-weight-bold">Performance Trends</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if attempts %}
+                        <div class="chart-container mb-4" style="position: relative; height:250px; width:100%;">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                        <h6 class="text-white mb-3 text-uppercase small ls-1">Recent Attempts</h6>
+                        <div class="list-group list-group-flush">
+                            {% for attempt in attempts[-5:]|reverse %}
+                            <div class="list-group-item bg-dark border-secondary px-0">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-white">Quiz #{{ attempt.quiz_id }}</span>
+                                    <span
+                                        class="fw-bold {% if attempt.score >= 80 %}text-success{% elif attempt.score >= 50 %}text-warning{% else %}text-danger{% endif %}">{{
+                                        attempt.score|int }}%</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar {{ 'bg-success' if attempt.score >= 80 else 'bg-warning' if attempt.score >= 50 else 'bg-danger' }}"
+                                        role="progressbar" aria-valuenow="{{ attempt.score|default(0)|int }}"
+                                        aria-valuemin="0" aria-valuemax="100"
+                                        style="width: {{ attempt.score|default(0)|int }}%;"></div>
+                                </div>
+                                <small class="text-muted">{{ attempt.timestamp.strftime('%b %d, %H:%M') }}</small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-chart-bar fa-3x mb-3"></i>
+                            <p>Take your first quiz to see stats!</p>
+                        </div>
+                        {% endif %}
+
+                        <div class="d-grid gap-2 mt-4">
+                            <a href="{{ url_for('learning_path') }}" class="btn btn-info fw-bold text-white shadow-sm">
+                                <i class="fas fa-route me-2"></i>My Learning Path
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Section (Unchanged Wrapper, just context) -->
+            <div class="col-lg-6">
+                <!-- ... (Right column for courses kept same structure in outer replacement if needed, 
+                        but I'm only replacing up to the end of the first column or adjusting the structure. 
+                        Wait, the prompt asks to replace specifically the "Your Progress" card and scripts.) -->
+                <div class="card bg-dark border-0 shadow-lg h-100">
+                    <div class="card-header bg-gradient-primary-to-secondary p-4 rounded-top">
+                        <h5 class="m-0 text-white font-weight-bold">Available Courses & Quizzes</h5>
+                    </div>
+                    <div class="card-body p-0 overflow-auto" style="max-height: 400px;">
+                        <!-- Courses list content -->
+                        <ul class="list-group list-group-flush rounded-0">
+                            {% for course in courses %}
+                            <li
+                                class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1 fw-bold">{{ course.title }}</h6>
+                                    <small class="text-muted"><i class="fas fa-file-pdf me-1"></i>{{
+                                        course.quizzes|length }} Quizzes Available</small>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown">Actions</button>
+                                    <ul class="dropdown-menu dropdown-menu-dark">
+                                        {% for quiz in course.quizzes %}
+                                        <li><a class="dropdown-item"
+                                                href="{{ url_for('take_quiz', quiz_id=quiz.id) }}">Take Quiz #{{
+                                                loop.index }}</a></li>
+                                        {% else %}
+                                        <li><span class="dropdown-item disabled">No quizzes yet</span></li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </li>
+                            {% else %}
+                            <li class="list-group-item bg-dark text-muted text-center py-4">No courses available.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 pt-3 pb-4 text-center">
+                        <a href="{{ url_for('chatbot') }}" class="btn btn-secondary w-100 fw-bold">
+                            <i class="fas fa-robot me-2"></i>Ask AI Tutor
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if attempts %}
+<!-- Pass data securely via JSON script block -->
+<script id="performance-data" type="application/json">
+    {{ performance_data|safe }}
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        try {
+            const dataContainer = document.getElementById('performance-data');
+            if (!dataContainer) return;
+
+            const rawData = dataContainer.textContent.trim();
+            if (!rawData || rawData === '[]') return;
+
+            const attempts = JSON.parse(rawData);
+            const ctx = document.getElementById('progressChart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: attempts.map((a, i) => `Attempt ${i + 1}`),
+                    datasets: [{
+                        label: 'Score (%)',
+                        data: attempts.map(a => a.score),
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#fff',
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#9ca3af' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#9ca3af', maxRotation: 0 }
+                        }
+                    }
+                }
+            });
+        } catch (err) {
+            console.error("Dashboard Chart Error:", err);
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}
